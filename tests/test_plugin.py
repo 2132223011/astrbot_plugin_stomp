@@ -21,11 +21,14 @@ sys.path.insert(0, str(root.parent))
 plugin = importlib.import_module(f"{root.name}.main")
 
 
-def make_event(command="踩", *, platform="aiocqhttp", kind=MessageType.GROUP_MESSAGE):
+def make_event(
+    command="踩", *, platform="aiocqhttp", kind=MessageType.GROUP_MESSAGE,
+    sender="11111", target="123456",
+):
     msg = AstrBotMessage()
     msg.type = kind
-    msg.sender = MessageMember("11111", "测试用户")
-    msg.message = [Plain(command), At(qq="123456"), Plain(" ")]
+    msg.sender = MessageMember(sender, "测试用户")
+    msg.message = [Plain(command), At(qq=target), Plain(" ")]
     msg.self_id = "22222"
     msg.group_id = "33333"
     meta = PlatformMetadata(platform, "test", "test")
@@ -64,6 +67,16 @@ class PluginTest(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(matches(make_event(platform="telegram")))
         self.assertFalse(matches(make_event(kind=MessageType.FRIEND_MESSAGE)))
 
+    async def test_protected_target_is_ignored(self):
+        bot = plugin.AvatarStomp(None)
+        handler, = star_handlers_registry.get_handlers_by_module_name(plugin.__name__)
+        for target in ("2132223011", 2132223011):
+            with self.subTest(target=target), patch.object(plugin, "fetch_avatar") as fetch:
+                event = make_event(target=target)
+                self.assertFalse(all(f.filter(event, {}) for f in handler.event_filters))
+                self.assertEqual([r async for r in bot.stomp(event)], [])
+                fetch.assert_not_awaited()
+
     async def test_unrelated_message(self):
         bot = plugin.AvatarStomp(None)
         event = make_event("撞")
@@ -71,11 +84,13 @@ class PluginTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual([r async for r in bot.stomp(event)], [])
         fetch.assert_not_awaited()
 
-    async def test_onebot_image(self):
+    async def test_protected_sender_can_request_onebot_image(self):
         avatar = BytesIO()
         Image.new("RGB", (320, 160), "blue").save(avatar, "PNG")
         bot = plugin.AvatarStomp(None)
-        event = make_event()
+        event = make_event(sender="2132223011")
+        handler, = star_handlers_registry.get_handlers_by_module_name(plugin.__name__)
+        self.assertTrue(all(f.filter(event, {}) for f in handler.event_filters))
         with patch.object(plugin, "fetch_avatar", return_value=avatar.getvalue()) as fetch:
             result, = [r async for r in bot.stomp(event)]
         fetch.assert_awaited_once_with("123456")

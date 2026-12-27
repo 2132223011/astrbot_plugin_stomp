@@ -12,6 +12,7 @@ from astrbot.api.star import Context, Star
 from .animation import render_gif
 
 MAX_BYTES = 2 * 1024 * 1024
+PROTECTED_QQ = "2132223011"
 
 
 def target_qq(segments) -> str | None:
@@ -25,6 +26,8 @@ def target_qq(segments) -> str | None:
     if not isinstance(mention, At):
         return None
     qq = str(mention.qq)
+    if qq == PROTECTED_QQ:
+        return None
     return qq if re.fullmatch(r"[1-9][0-9]{4,11}", qq) else None
 
 

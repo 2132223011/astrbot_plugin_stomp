@@ -26,7 +26,7 @@ https://github.com/2132223011/astrbot_plugin_stomp
 
 若 AstrBot 所在设备访问 GitHub 较慢，可以用 ZIP 安装。
 
-- [踩踩头像 · 下载 GitHub ZIP](https://github.com/2132223011/astrbot_plugin_stomp/archive/refs/heads/main.zip)，也可以直接使用 `astrbot_plugin_stomp-v1.0.0.zip`。
+- [踩踩头像 · 下载 GitHub ZIP](https://github.com/2132223011/astrbot_plugin_stomp/archive/refs/heads/main.zip)，也可以直接使用 `astrbot_plugin_stomp-v1.0.1.zip`。
 
 1. 进入「插件 → 已安装 → ＋ 安装插件」，选择「从文件安装」。
 2. 选择对应的 ZIP 文件直接上传，**无需解压**，确认安装并等待加载完成。缺少 Python 依赖时仍需联网下载。
@@ -49,6 +49,8 @@ https://github.com/2132223011/astrbot_plugin_stomp
 ![橘猫示例头像被踩扁后回弹](preview.gif)
 
 手打“@昵称”、@全体成员、一次选多人或附加其他文字都不会触发。请尊重群友意愿。
+
+从 v1.0.1 起，@ 到 [`main.py`](main.py) 中指定的受保护账号时，插件会跳过这条消息。验证动图效果时，请选择其他成员。
 
 ## 5. 常见问题
 
