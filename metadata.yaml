@@ -1,7 +1,7 @@
 name: astrbot_plugin_stomp
 display_name: 踩踩头像
 desc: 在 QQ 群发送“踩 @群成员”，把对方头像放到脚下，生成循环踩踏动图。
-version: v1.0.1
+version: v1.1.0
 author: "2132223011"
 repo: https://github.com/2132223011/astrbot_plugin_stomp
 support_platforms:
